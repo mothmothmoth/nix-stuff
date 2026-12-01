@@ -45,6 +45,7 @@
 
   environment.systemPackages = with pkgs; [
     git
+    gh
     kitty
     firefox
   ];
