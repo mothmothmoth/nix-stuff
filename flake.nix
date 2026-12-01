@@ -5,15 +5,28 @@
     # i.e. nixos-24.11
     # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    
+    driftwm = {
+      url = "github:malbiruk/driftwm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };    
+    
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-  outputs = inputs@{ self, nixpkgs, disko, ... }:
+  outputs = inputs@{ self, nixpkgs, driftwm, noctalia, disko, ... }:
     let
       common = [
+        driftwm.nixosModules.default
         disko.nixosModules.disko
+        noctalia.nixosModules.default
         ./disko/nvme.nix
         ./configuration.nix
       ];
@@ -22,6 +35,7 @@
       nixosConfigurations = {
         thinkpad = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
+          specialArgs = { inherit inputs; };
           modules = common ++ [ ./hosts/thinkpad/default.nix ];
         };
       };

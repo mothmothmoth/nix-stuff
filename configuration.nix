@@ -2,10 +2,14 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, ... }:
+{ config, lib, inputs, pkgs, ... }:
 
 {
   imports = [ ]; # ./hardware-configuration.nix is from hosts
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  hardware.graphics.enable = true;
 
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -23,9 +27,27 @@
 
   users.users.jesse = {
     isNormalUser = true;
-    initialPassword = "12345";
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "wheel" "video" "render" "input" ];
   };
+
+  programs = {
+    driftwm.enable = true;
+    noctalia = {
+      enable = true;
+      recommendedServices.enable = true;
+    };
+  };
+
+  services.displayManager.sddm = {
+    enable = true;
+    wayland.enable = true;
+  };
+
+  environment.systemPackages = with pkgs; [
+    git
+    kitty
+    firefox
+  ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
