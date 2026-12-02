@@ -40,7 +40,8 @@
         keybindings = {
           "XF86MonBrightnessUp" = "spawn noctalia msg brightness-up";
           "XF86MonBrightnessDown" = "spawn noctalia msg brightness-down";
-          "ctrl+shift+c" = "spawn noctalia msg screenshot-region";
+          "Print" = "spawn noctalia msg screenshot-region";
+          "ctrl+Print" = "spawn noctalia msg screenshot-fullscreen all";
           "super" = "spawn noctalia msg panel-toggle launcher";
           "mod+shift+r" = "reload-config";
         };
