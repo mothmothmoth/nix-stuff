@@ -82,7 +82,7 @@
 
     home.packages = with pkgs; [
       firefox
-      discord
+      vesktop
       kdePackages.kate
       kdePackages.okular
       fastfetch

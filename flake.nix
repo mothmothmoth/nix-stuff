@@ -5,6 +5,7 @@
     # i.e. nixos-24.11
     # Use `nix flake update` to update the flake to the latest revision of the chosen release channel.
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     
     driftwm = {
       url = "github:malbiruk/driftwm";
@@ -31,7 +32,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = inputs@{ self, nixpkgs, driftwm, noctalia, luciole, disko, home-manager, ... }:
+  outputs = inputs@{ self, nixpkgs, chaotic, driftwm, noctalia, luciole, disko, home-manager, ... }:
     let
       common = [
         driftwm.nixosModules.default
@@ -49,6 +50,8 @@
           specialArgs = { inherit inputs; };
           modules = common ++ [
             ./hosts/thinkpad/default.nix
+            chaotic.nixosModules.default
+            ./gaming.nix
             home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
