@@ -1,0 +1,10 @@
+id = "jesse/driftzoom"
+name = "Driftwm Zoom"
+version = "0.1.0"
+plugin_api = 3
+author = "jesse"
+description = "shows driftwm's zoom level"
+
+[[widget]]
+id = "zoom"
+entry = "widget.luau"

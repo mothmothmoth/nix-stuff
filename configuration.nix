@@ -32,22 +32,48 @@
 
   programs = {
     driftwm.enable = true;
+    luciole.enable = true;
+    fish.enable = true;
+
     noctalia = {
       enable = true;
       recommendedServices.enable = true;
     };
   };
 
-  services.displayManager.sddm = {
-    enable = true;
-    wayland.enable = true;
+  services = {
+    gvfs.enable = true;
+
+    displayManager.noctalia-greeter = {
+      enable = true;
+      settings = {
+        appearance = {
+          scheme = "Dracula";
+          mode = "dark";
+        };
+      };
+    };
   };
 
+  xdg.portal = {
+    enable = true;
+    extraPortals = [
+      pkgs.xdg-desktop-portal-wlr
+      pkgs.xdg-desktop-portal-gtk
+      pkgs.xdg-desktop-portal-umbriel
+    ];
+  };
+
+  fonts.packages = with pkgs; [
+    dejavu_fonts
+  ];
+
+  nixpkgs.config.allowUnfree = true;
   environment.systemPackages = with pkgs; [
     git
     gh
-    kitty
-    firefox
+    curl
+    wget
   ];
 
   # This option defines the first version of NixOS you have installed on this particular machine,

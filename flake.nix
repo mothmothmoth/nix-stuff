@@ -20,13 +20,24 @@
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    home-manager = {
+      url = "github:nix-community/home-manager";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
-  outputs = inputs@{ self, nixpkgs, driftwm, noctalia, disko, ... }:
+  outputs = inputs@{ self, nixpkgs, driftwm, noctalia, luciole, disko, home-manager, ... }:
     let
       common = [
         driftwm.nixosModules.default
         disko.nixosModules.disko
         noctalia.nixosModules.default
+        luciole.nixosModules.default
         ./disko/nvme.nix
         ./configuration.nix
       ];
@@ -36,7 +47,16 @@
         thinkpad = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
-          modules = common ++ [ ./hosts/thinkpad/default.nix ];
+          modules = common ++ [
+            ./hosts/thinkpad/default.nix
+            home-manager.nixosModules.home-manager
+            {
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.extraSpecialArgs = { inherit inputs; };
+              home-manager.users.jesse = ./home/jesse.nix;
+            }
+          ];
         };
       };
     };
