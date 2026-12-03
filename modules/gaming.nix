@@ -21,19 +21,15 @@
 
     steam = {
       enable = true;
-      extraCompatPackages = [
-        pkgs.proton-cachyos-bin_edge
-        pkgs.proton-ge-bin
+      extraCompatPackages = with pkgs; [
+        proton-cachyos-bin_edge
+        proton-ge-bin
       ];
     };
   };
 
   hardware = {
     amdgpu.initrd.enable = true;
-
-    graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
+    graphics.enable32Bit = true;
   };
 }

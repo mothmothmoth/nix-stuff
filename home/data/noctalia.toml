@@ -99,6 +99,8 @@ enabled = [ "jesse/driftzoom" ]
     name = "my-plugins"
 
 [shell]
+avatar_path = "/home/jesse/nixos-config/home/data/jesse.jpg"
+circular_avatar = false
 font_family = "DejaVu Sans"
 time_format = "{:%-I:%M %p}"
 

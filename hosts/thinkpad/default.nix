@@ -1,16 +1,17 @@
-{
-  imports = [ ./hardware-configuration.nix ];
-  networking.hostName = "thinkpad";
-  disko.devices.disk.main.device = "/dev/disk/by-id/nvme-Micron_MTFDKBA512TFK_22113607EC1F";
-  services.thermald.enable = true;
-  services.tlp.enable = true;
-  services.tlp.pd.enable = true;
-  services.power-profiles-daemon.enable = false;
-  services.tuned.enable = false;
+{ config, lib, pkgs, ... }:
 
-  services.logind.settings.Login = {
-    HandleLidSwitch = "ignore";
-    HandleLidSwitchExternalPower = "ignore";
-    HandleLidSwitchDocked = "ignore";
-  };
+{
+  imports = [
+    ./hardware-configuration.nix
+    ./configuration.nix
+    ../../modules/desktop.nix
+    ../../modules/gaming.nix
+  ];
+
+  networking.hostName = "thinkpad";
+
+  home-manager.users.jesse.imports = [
+    ../../home/desktop.nix
+    ../../home/programs.nix
+  ];
 }

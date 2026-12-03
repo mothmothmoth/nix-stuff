@@ -32,15 +32,16 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
-  outputs = inputs@{ self, nixpkgs, chaotic, driftwm, noctalia, luciole, disko, home-manager, ... }:
+  outputs = inputs@{ self, nixpkgs, ... }:
     let
       common = [
-        driftwm.nixosModules.default
-        disko.nixosModules.disko
-        noctalia.nixosModules.default
-        luciole.nixosModules.default
+        inputs.driftwm.nixosModules.default
+        inputs.disko.nixosModules.disko
+        inputs.noctalia.nixosModules.default
+        inputs.luciole.nixosModules.default
+        inputs.chaotic.nixosModules.default
         ./disko/nvme.nix
-        ./configuration.nix
+        ./modules/configuration.nix
       ];
     in
     {
@@ -50,9 +51,7 @@
           specialArgs = { inherit inputs; };
           modules = common ++ [
             ./hosts/thinkpad/default.nix
-            chaotic.nixosModules.default
-            ./gaming.nix
-            home-manager.nixosModules.home-manager
+            inputs.home-manager.nixosModules.home-manager
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
