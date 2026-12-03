@@ -3,7 +3,6 @@
 {
   boot = {
     kernelPackages = lib.mkForce pkgs.linuxPackages_cachyos;
-    # kernelParams = [ "amd_pstate=active" ]; # may decrease battery?
   };
 
   chaotic = {

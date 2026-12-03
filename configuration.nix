@@ -39,6 +39,11 @@
       enable = true;
       recommendedServices.enable = true;
     };
+
+    nh = {
+      enable = true;
+      flake = "/home/jesse/nixos-config";
+    };
   };
 
   services = {

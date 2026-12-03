@@ -20,7 +20,7 @@
       enable = true;
       settings = {
         decorations = {
-	        bg_color = "#282a36";
+	  bg_color = "#282a36";
           fg_color = "#f8f8f2";
           border_width = 2;
           border_color = "#44475a";
@@ -35,6 +35,11 @@
         background = {
           type = "wallpaper";
           path = "${inputs.self}/wallpapers/HMOmABVWwAA6GUn.png";
+        };
+
+        session = {
+          suspend_on_close = false;
+          restore_windows = false;
         };
 
         keybindings = {
