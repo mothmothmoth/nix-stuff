@@ -7,15 +7,20 @@
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     
-    driftwm = {
-      url = "github:malbiruk/driftwm";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };    
-    
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    preservation = {
+      url = "github:nix-community/preservation";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    driftwm = {
+      url = "github:malbiruk/driftwm";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };    
 
     noctalia = {
       url = "github:noctalia-dev/noctalia";
@@ -35,12 +40,14 @@
   outputs = inputs@{ self, nixpkgs, ... }:
     let
       common = [
-        inputs.driftwm.nixosModules.default
         inputs.disko.nixosModules.disko
+        inputs.preservation.nixosModules.default
+        inputs.driftwm.nixosModules.default
         inputs.noctalia.nixosModules.default
         inputs.luciole.nixosModules.default
         inputs.chaotic.nixosModules.default
-        ./disko/nvme.nix
+        ./hosts/disko.nix
+        ./modules/preservation.nix
         ./modules/configuration.nix
       ];
     in
