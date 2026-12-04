@@ -1,6 +1,6 @@
 {
   fileSystems."/nix".neededForBoot  = true;
-  fileSystems."/presistent".neededForBoot = true;
+  fileSystems."/persistent".neededForBoot = true;
 
   disko.devices.nodev = {
     "/" = {
@@ -40,22 +40,22 @@
             subvolumes = {
               "@persistent" = {
                 mountpoint = "/persistent";
-                mountOptions = [  "subvol=persistent" "compress=zstd" "noatime" ];
+                mountOptions = [  "compress=zstd" "noatime" ];
               };
 
               "@home" = {
                 mountpoint = "/home";
-                mountOptions = [ "subvol=home" "compress=zstd" "noatime" ];
+                mountOptions = [ "compress=zstd" "noatime" ];
               };
 
               "@nix" = {
                 mountpoint = "/nix";
-                mountOptions = [ "subvol=nix" "compress=zstd" "noatime" ];
+                mountOptions = [ "compress=zstd" "noatime" ];
               };
 
               "@games" = {
                 mountpoint = "/games-nvme";
-                mountOptions = [ "subvol=games" "compress=zstd" "noatime" ];
+                mountOptions = [ "compress=zstd" "noatime" ];
               };
 
               "@swap" = {

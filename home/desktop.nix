@@ -30,7 +30,7 @@
 
         background = {
           type = "wallpaper";
-          path = "./data/wallpapers/HMOmABVWwAA6GUn.png";
+          path = "${./data/wallpapers/HMOmABVWwAA6GUn.png}";
         };
 
         session = {
