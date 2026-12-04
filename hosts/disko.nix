@@ -1,12 +1,21 @@
 {
   fileSystems."/nix".neededForBoot  = true;
   fileSystems."/persistent".neededForBoot = true;
+  systemd.tmpfiles.rules = [ "d /games-nvme 0755 jesse users -" ];
 
   disko.devices.nodev = {
     "/" = {
       fsType = "tmpfs";
       mountOptions = [
         "size=25%"
+        "mode=755"
+      ];
+    };
+
+    "/home" = {
+      fsType = "tmpfs";
+      mountOptions = [
+        "size=50%"
         "mode=755"
       ];
     };
@@ -42,12 +51,6 @@
                 mountpoint = "/persistent";
                 mountOptions = [  "compress=zstd" "noatime" ];
               };
-
-              "@home" = {
-                mountpoint = "/home";
-                mountOptions = [ "compress=zstd" "noatime" ];
-              };
-
               "@nix" = {
                 mountpoint = "/nix";
                 mountOptions = [ "compress=zstd" "noatime" ];
