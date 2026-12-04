@@ -32,7 +32,7 @@ time to install! get chaotic nyx keys from https://github.com/chaotic-cx/nyx
 
 ```bash
 nixos-install --flake .#HOST --no-root-passwd \
-    --option extra-substituters "https://nyx.chaotic.cx/" \
+    --option extra-substituters "https://nyx-cache.chaotic.cx/" \
     --option extra-trusted-public-keys "KEY"
 
 umount -R /mnt
