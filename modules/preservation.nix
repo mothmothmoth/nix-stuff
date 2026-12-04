@@ -1,6 +1,5 @@
 {
   boot.tmp.cleanOnBoot = true;
-  boot.initrd.systemd.enable = true;
   systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ]; # we persist it already
 
   preservation = {
