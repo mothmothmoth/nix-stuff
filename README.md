@@ -2,7 +2,7 @@
 
 ```bash
 sudo -i
-export NIX_CONFIG="experimental-features  nix-command flakes"
+export NIX_CONFIG="experimental-features = nix-command flakes"
 nix-shell -p git
 git clone -b preservation https://github.com/mothmothmoth/nix-stuff /tmp/nixos-config
 cd /tmp/nixos-conifg
