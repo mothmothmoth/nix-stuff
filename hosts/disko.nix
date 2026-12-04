@@ -1,6 +1,7 @@
 {
   fileSystems."/nix".neededForBoot  = true;
   fileSystems."/persistent".neededForBoot = true;
+  fileSystems."/home".neededForBoot = true;
 
   disko.devices.nodev = {
     "/" = {

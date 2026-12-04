@@ -21,6 +21,10 @@
   time.timeZone = "America/New_York";
   i18n.defaultLocale = "en_US.UTF-8";
 
+  security.sudo.extraConfig = ''
+    Defaults lecture = never
+  '';
+
   users.mutableUsers = false;
   users.users.jesse = {
     isNormalUser = true;

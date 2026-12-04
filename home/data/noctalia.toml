@@ -99,6 +99,7 @@ enabled = [ "jesse/driftzoom" ]
     name = "my-plugins"
 
 [shell]
+setup_wizard_enabled = false
 avatar_path = "/home/jesse/nixos-config/home/data/jesse.jpg"
 circular_avatar = false
 font_family = "DejaVu Sans"

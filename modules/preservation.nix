@@ -1,6 +1,9 @@
 {
   boot.tmp.cleanOnBoot = true;
   systemd.suppressedSystemUnits = [ "systemd-machine-id-commit.service" ]; # we persist it already
+  systemd.tmpfiles.rules = [
+    "d /home/jesse 0700 jesse users -"
+  ];
 
   preservation = {
     enable = true;
@@ -9,6 +12,7 @@
       files = [
         { file = "/etc/machine-id"; inInitrd = true; }
         { file = "/var/lib/systemd/random-seed"; how = "symlink"; inInitrd = true; }
+        ".config/katerc"
       ];
 
       directories = [
