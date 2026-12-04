@@ -15,6 +15,8 @@
     # };
   };
 
+  systemd.tmpfiles.rules = [ "d /games-nvme 0755 jesse users -" ];
+
   programs = {
     gamemode.enable = true;
     gamescope.enable = true;

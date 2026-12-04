@@ -1,7 +1,6 @@
 {
   fileSystems."/nix".neededForBoot  = true;
   fileSystems."/persistent".neededForBoot = true;
-  systemd.tmpfiles.rules = [ "d /games-nvme 0755 jesse users -" ];
 
   disko.devices.nodev = {
     "/" = {

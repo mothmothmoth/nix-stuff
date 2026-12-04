@@ -15,7 +15,7 @@
       directories = [
         "/var/lib/systemd/timers"
         "/var/lib/systemd/backlight"
-        "var/lib/systemd/rfkill"
+        "/var/lib/systemd/rfkill"
         "/var/lib/systemd/coredump"
         "/var/log"
         "/var/lib/upower"
@@ -34,7 +34,9 @@
           "nixos-config"
           ".ssh"
           ".mozilla"
+          ".config/mozilla"
           ".config/vesktop"
+          "./config/gh"
           ".local/share/fish"
           ".local/share/Steam"
           ".steam"
