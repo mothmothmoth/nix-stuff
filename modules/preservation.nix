@@ -36,7 +36,7 @@
           ".mozilla"
           ".config/mozilla"
           ".config/vesktop"
-          "./config/gh"
+          ".config/gh"
           ".local/share/fish"
           ".local/share/Steam"
           ".steam"

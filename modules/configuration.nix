@@ -24,6 +24,7 @@
   users.mutableUsers = false;
   users.users.jesse = {
     isNormalUser = true;
+    uid = 1000;
     hashedPasswordFile = "/persistent/secrets/jesse.hash";
     extraGroups = [ "wheel" "video" "render" "input" ];
   };
